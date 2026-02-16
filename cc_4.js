@@ -9,7 +9,7 @@ const products = [
 for (const product of products) {
     let discountRate = 0;
 
-    swith (product.category) {
+    switch (product.category) {
         case "electronics":
             discountRate = 0.20;
             break;
@@ -26,7 +26,7 @@ for (const product of products) {
         default:
             discountRate = 0;
     }
-    product.disountedPrice = product.price - (product.price * discountedRate);
+    product.discountedPrice = product.price - (product.price * discountRate);
 }
 
 let customerType = "student";
@@ -38,4 +38,34 @@ if (customerType === "student") {
   extraDiscount = 0.07;
 } else {
   extraDiscount = 0;
+}
+for (let i = 1; i <= 3; i++) {
+  let total = 0;
+
+  console.log(`\n--- Processing Customer ${i} ---`);
+
+  for (const product of products) {
+    // Only sell if inventory available
+    if (product.inventory > 0) {
+      total += product.discountedPrice;
+      product.inventory--; // reduce inventory
+    }
+  }
+  total = total - (total * extraDiscount);
+
+  console.log(`Customer ${i} total: $${total.toFixed(2)}`);
+}
+
+console.log("\n--- Single Product Details ---");
+for (const key in products[0]) {
+  console.log(`${key}: ${products[0][key]}`);
+}
+console.log("\n--- Updated Inventory Report ---");
+
+for (const product of products) {
+  console.log("\nProduct Info:");
+
+  for (const [key, value] of Object.entries(product)) {
+    console.log(`${key}: ${value}`);
+  }
 }
